@@ -11,7 +11,7 @@ Ajustes aplicados en este equipo. Todos se pueden ver y cambiar con `gsettings` 
 | Cursor        | `Bibata-Modern-Classic`               | `org.cinnamon.desktop.interface cursor-theme`     |
 | Fuente        | `Ubuntu 10`                           | `org.cinnamon.desktop.interface font-name`        |
 | Fondo         | `linuxmint/default_background.jpg`    | `org.cinnamon.desktop.background picture-uri`     |
-| Efectos       | activados                             | `org.cinnamon desktop-effects`                    |
+| Efectos       | activados (Muffin + GTK)              | `org.cinnamon desktop-effects`                    |
 | Esquinas      | desactivadas (`expo`/`scale`/`desktop`)| `org.cinnamon hotcorner-layout`                  |
 
 ```bash
@@ -20,6 +20,25 @@ gsettings set org.cinnamon.desktop.interface icon-theme  'Mint-Y-Sand'
 gsettings set org.cinnamon.desktop.interface cursor-theme 'Bibata-Modern-Classic'
 gsettings set org.cinnamon.desktop.interface font-name   'Ubuntu 10'
 ```
+
+## Animaciones de ventanas
+
+Activadas para abrir, cerrar, minimizar, acoplar (maximizar/media pantalla), menús, diálogos y cambio de escritorio. Velocidad normal (`window-effect-speed = 1`).
+
+```bash
+dotfiles/cinnamon/animaciones.sh             # activar (estado actual del equipo)
+dotfiles/cinnamon/animaciones.sh --revertir  # volver a los valores por defecto
+```
+
+Comprobación rápida:
+
+```bash
+gsettings get org.cinnamon desktop-effects                       # true
+gsettings get org.cinnamon.desktop.interface enable-animations   # true
+gsettings get org.gnome.desktop.interface enable-animations      # true
+```
+
+El paso `08-cinnamon` de `install.sh` aplica este script aunque no se restaure el volcado completo [`dconf-cinnamon.ini`](../dotfiles/cinnamon/dconf-cinnamon.ini), que también incluye estas claves. Si no se aprecia el cambio, reinicia Cinnamon con `cinnamon --replace &` o `Ctrl+Alt+Esc`.
 
 ## Panel
 
