@@ -127,6 +127,22 @@ Paquetes: `compiz`, `compiz-plugins`, `compizconfig-settings-manager`, `xfce4-pa
 - **Una sola barra superior** (`1280x31`): Whisker Menu con botón `⌘`, lanzadores de Brave, VS Code, Nemo, Celluloid, RustDesk y cámara, lista de ventanas, bandeja del sistema, reloj y acciones. Todo se configura con `xfconf-query -c xfce4-panel`.
 - **Escritorio:** `nemo-desktop` para los iconos y el fondo.
 - **Efectos:** Compiz con `cube`, `wobbly`, `animation`, `fade`, `expo` y `scale` (verificados en el log de Compiz).
+- **Atajos:** los mismos que en Cinnamon, pero traducidos a Compiz mediante [`dotfiles/compiz/atajos-mac.sh`](../dotfiles/compiz/atajos-mac.sh). Al cambiar de Muffin a Compiz, las teclas de Cinnamon dejan de aplicar y hay que reaplicarlas aquí.
+
+```bash
+dotfiles/compiz/atajos-mac.sh
+compiz --replace --sm-disable &
+```
+
+| Tecla física | Acción en Compiz |
+| ------------ | ---------------- |
+| `⌘Q` / `⌘M` / `⌘⇧M` | cerrar / minimizar / maximizar |
+| `⌘+flechas` | media pantalla (`grid`) |
+| `⌘Tab` / `⌘⇧Tab` | cambiar de ventana |
+| `Ctrl+flechas` | cambiar de escritorio (`wall`) |
+| `Ctrl+⇧+flechas` | mover ventana a otro escritorio |
+| `⌘+Ctrl+←/→` | mover ventana a otro monitor (`put`) |
+| toque de `⌘` | abrir menú Whisker (`xcape` → `Menu`) |
 
 El inicio automático está en `~/.config/autostart/compiz-mac.desktop`, que ejecuta `~/.local/bin/iniciar-compiz-mac`:
 
