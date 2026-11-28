@@ -117,3 +117,28 @@ xdg-settings set default-web-browser brave-browser.desktop
 xdg-mime default org.x.editor.desktop text/plain
 xdg-mime default xreader.desktop application/pdf
 ```
+
+## Sesión estilo Mac con Compiz (opcional)
+
+> **Importante:** Cinnamon solo funciona con su propio gestor (Muffin). Si Compiz toma el lugar de Muffin, el proceso de Cinnamon se cierra y su barra desaparece. Por eso esta sesión usa un panel de Xfce + un dock en vez del panel de Cinnamon.
+
+Paquetes: `compiz`, `compiz-plugins`, `compizconfig-settings-manager`, `xfce4-panel`, `xfce4-whiskermenu-plugin` y `plank`.
+
+- **Panel superior:** Xfce con Whisker Menu (botón `⌘`), lista de ventanas, bandeja y reloj; configurado en `xfconf-query -c xfce4-panel`.
+- **Dock inferior:** Plank, con Brave, VS Code, Nemo, Celluloid, Thunderbird, RustDesk y guvcview.
+- **Escritorio:** `nemo-desktop` para los iconos y el fondo.
+- **Efectos:** Compiz con `cube`, `wobbly`, `animation`, `fade`, `expo` y `scale` (verificados en el log de Compiz).
+
+El inicio automático está en `~/.config/autostart/compiz-mac.desktop`, que ejecuta `~/.local/bin/iniciar-compiz-mac`:
+
+```bash
+# Probar ahora mismo
+~/.local/bin/iniciar-compiz-mac
+
+# Cubo: Ctrl+Alt+↓ (flechas para girar, Esc para salir)
+# Ventanas gelatinosas: arrastrar una ventana
+
+# Volver a Cinnamon (panel original)
+rm ~/.config/autostart/compiz-mac.desktop
+cinnamon --replace &
+```
