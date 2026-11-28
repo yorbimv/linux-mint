@@ -120,12 +120,11 @@ xdg-mime default xreader.desktop application/pdf
 
 ## Sesión estilo Mac con Compiz (opcional)
 
-> **Importante:** Cinnamon solo funciona con su propio gestor (Muffin). Si Compiz toma el lugar de Muffin, el proceso de Cinnamon se cierra y su barra desaparece. Por eso esta sesión usa un panel de Xfce + un dock en vez del panel de Cinnamon.
+> **Importante:** Cinnamon solo funciona con su propio gestor (Muffin). Si Compiz toma el lugar de Muffin, el proceso de Cinnamon se cierra y su barra desaparece. Por eso esta sesión usa **una sola barra mixta** de Xfce en vez del panel de Cinnamon.
 
-Paquetes: `compiz`, `compiz-plugins`, `compizconfig-settings-manager`, `xfce4-panel`, `xfce4-whiskermenu-plugin` y `plank`.
+Paquetes: `compiz`, `compiz-plugins`, `compizconfig-settings-manager`, `xfce4-panel` y `xfce4-whiskermenu-plugin`. Plank se descartó para no tener dos barras.
 
-- **Panel superior:** Xfce con Whisker Menu (botón `⌘`), lista de ventanas, bandeja y reloj; configurado en `xfconf-query -c xfce4-panel`.
-- **Dock inferior:** Plank, con Brave, VS Code, Nemo, Celluloid, Thunderbird, RustDesk y guvcview.
+- **Una sola barra superior** (`1280x31`): Whisker Menu con botón `⌘`, lanzadores de Brave, VS Code, Nemo, Celluloid, RustDesk y cámara, lista de ventanas, bandeja del sistema, reloj y acciones. Todo se configura con `xfconf-query -c xfce4-panel`.
 - **Escritorio:** `nemo-desktop` para los iconos y el fondo.
 - **Efectos:** Compiz con `cube`, `wobbly`, `animation`, `fade`, `expo` y `scale` (verificados en el log de Compiz).
 
