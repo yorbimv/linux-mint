@@ -127,12 +127,14 @@ Paquetes: `compiz`, `compiz-plugins`, `compizconfig-settings-manager`, `xfce4-pa
 - **Una sola barra superior** (`1280x31`): Whisker Menu con botón `⌘`, lanzadores de Brave, VS Code, Nemo, Celluloid, RustDesk y cámara, lista de ventanas, bandeja del sistema, reloj y acciones. Todo se configura con `xfconf-query -c xfce4-panel`.
 - **Escritorio:** `nemo-desktop` para los iconos y el fondo.
 - **Efectos:** Compiz con `cube`, `wobbly`, `animation`, `fade`, `expo` y `scale` (verificados en el log de Compiz).
-- **Atajos:** los mismos que en Cinnamon, pero traducidos a Compiz mediante [`dotfiles/compiz/atajos-mac.sh`](../dotfiles/compiz/atajos-mac.sh). Al cambiar de Muffin a Compiz, las teclas de Cinnamon dejan de aplicar y hay que reaplicarlas aquí.
+- **Atajos:** los mismos que en Cinnamon, pero aplicados con [`dotfiles/compiz/atajos-mac.sh`](../dotfiles/compiz/atajos-mac.sh). **Compiz lee los atajos de `org.gnome.desktop.wm.keybindings`**, no de `org.compiz.*`: escribir en las claves de Compiz no tiene efecto en Linux Mint 24.04.
 
 ```bash
 dotfiles/compiz/atajos-mac.sh
 compiz --replace --sm-disable &
 ```
+
+El toque de `⌘` usa `xcape -e 'Control_L=Menu'` y [`dotfiles/compiz/menu-mac.py`](../dotfiles/compiz/menu-mac.py), que abre Whisker al recibir `Menu`. Ambos se lanzan desde [`dotfiles/compiz/iniciar-atajos-mac.sh`](../dotfiles/compiz/iniciar-atajos-mac.sh).
 
 | Tecla física | Acción en Compiz |
 | ------------ | ---------------- |
