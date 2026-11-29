@@ -89,7 +89,8 @@ else
     gsettings set $WM switch-to-workspace-left  "['<Super>Left', '<Control><Alt>Left']"
     gsettings set $WM switch-to-workspace-right "['<Super>Right', '<Control><Alt>Right']"
     gsettings set $WM switch-to-workspace-up    "['<Super>Up', '<Control><Alt>Up', '<Alt>F1']"
-    gsettings set $WM switch-to-workspace-down  "['<Super>Down', '<Control><Alt>Down']"
+    # Ctrl+Abajo abre la vista; ⌘Espacio hace lo mismo en Cinnamon.
+    gsettings set $WM switch-to-workspace-down  "['<Super>Down', '<Control><Alt>Down', '<Control>space']"
     # Ctrl fisico + Shift + flechas: mover la ventana activa a otro escritorio.
     gsettings set $WM move-to-workspace-left  "['<Super><Shift>Left']"
     gsettings set $WM move-to-workspace-right "['<Super><Shift>Right']"

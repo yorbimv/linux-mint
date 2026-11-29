@@ -2,7 +2,7 @@
 
 La tecla **⌘ (Command)** del MacBook se reasignó a **Ctrl**, y **Option** a **AltGr**. A partir de ahí, Cinnamon usa atajos idénticos a macOS para las ventanas.
 
-> Script: [`dotfiles/cinnamon/atajos-mac.sh`](../dotfiles/cinnamon/atajos-mac.sh) · Paso: `08-cinnamon`
+> Scripts: [`atajos-mac.sh`](../dotfiles/cinnamon/atajos-mac.sh) y [`atajos-mac-extra.sh`](../dotfiles/cinnamon/atajos-mac-extra.sh) · Paso: `08-cinnamon`
 
 ## Atajos de ventana
 
@@ -65,9 +65,36 @@ Al hacer que **Option** funcione como **AltGr** (para escribir `@`, `#`, `€`�
 | `⌘P`         | Imprimir                  |
 | `⌘N`         | Nueva ventana/documento   |
 | `⌘W`         | Cerrar pestaña            |
-| `⌘,`         | Preferencias              |
+| `⌘,`         | Preferencias (abre Ajustes de Cinnamon) |
 
 > En macOS `⌘Q` cierra la **aplicación**; en Cinnamon cierra la **ventana**. Si tienes varias ventanas abiertas, se cierran una por una.
+
+Los atajos de edición funcionan porque ⌘ emite `Control_L`: se probaron `⌘A` + `⌘C` en un campo de texto y el portapapeles devolvió el contenido seleccionado. No hace falta mapping adicional para `⌘C`, `⌘V`, `⌘Z`, `⌘⇧Z`, `⌘A`, `⌘S`, `⌘F`, `⌘P`, `⌘N` ni `⌘W`.
+
+## Atajos de escritorio estilo macOS (extra)
+
+Estos no son internos de cada aplicación: los gestiona Cinnamon.
+
+| Atajo                     | Acción                                 | Clave de Cinnamon          |
+| ------------------------- | -------------------------------------- | -------------------------- |
+| `⌘,`                      | Abrir Ajustes de Cinnamon              | atajo personalizado        |
+| `⌘Espacio`                | Alternar la vista de aplicaciones      | `switch-to-workspace-down` |
+| `⌘ + acento grave`        | Ventanas de la misma aplicación        | `switch-group`             |
+| `⌘⇧ + acento grave`       | Ventanas de la misma app (hacia atrás) | `switch-group-backward`    |
+| `⌘⇧3`                     | Captura de pantalla completa           | atajo personalizado        |
+| `⌘⇧4`                     | Captura de un área                     | atajo personalizado        |
+| `⌘⌥Esc`                   | Monitor del sistema (forzar salida)    | atajo personalizado        |
+
+Las capturas se guardan en `~/Imágenes/Capturas`.
+
+> `⌘Espacio` se añadió al atajo nativo del WM: en Cinnamon `switch-to-workspace-down` llama a `Main.overview.toggle()`. Con un atajo personalizado solo se abría la vista, porque su buscador capturaba Espacio y no permitía cerrarla.
+
+Se aplican con:
+
+```bash
+./dotfiles/cinnamon/atajos-mac-extra.sh              # aplicar
+./dotfiles/cinnamon/atajos-mac-extra.sh --revertir   # volver a Cinnamon
+```
 
 ## Terminal
 
