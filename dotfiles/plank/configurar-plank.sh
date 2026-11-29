@@ -27,6 +27,9 @@ gsettings set "$P" offset 0
 mkdir -p "$HOME_DIR/.local/share/applications" \
          "$HOME_DIR/.config/plank/dock1/launchers"
 
+# Evita el duplicado de Celluloid que Plank vuelve a añadir solo.
+rm -f "$HOME_DIR/.config/plank/dock1/launchers/io.github.celluloid_player.Celluloid-1.dockitem"
+
 cat > "$HOME_DIR/.local/share/applications/yorbimv-whisker.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
