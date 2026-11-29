@@ -120,11 +120,12 @@ xdg-mime default xreader.desktop application/pdf
 
 ## Sesión estilo Mac con Compiz (opcional)
 
-> **Importante:** Cinnamon solo funciona con su propio gestor (Muffin). Si Compiz toma el lugar de Muffin, el proceso de Cinnamon se cierra y su barra desaparece. Por eso esta sesión usa **una sola barra mixta** de Xfce en vez del panel de Cinnamon.
+> **Importante:** Cinnamon solo funciona con su propio gestor (Muffin). Si Compiz toma el lugar de Muffin, el proceso de Cinnamon se cierra y su barra desaparece. Por eso esta sesión usa Xfce + Plank en vez del panel de Cinnamon.
 
-Paquetes: `compiz`, `compiz-plugins`, `compizconfig-settings-manager`, `xfce4-panel` y `xfce4-whiskermenu-plugin`. Plank se descartó para no tener dos barras.
+Paquetes: `compiz`, `compiz-plugins`, `compizconfig-settings-manager`, `xfce4-panel`, `xfce4-whiskermenu-plugin` y `plank`.
 
-- **Una sola barra superior** (`1280x31`): Whisker Menu con botón `⌘`, lanzadores de Brave, VS Code, Nemo, Celluloid, RustDesk y cámara, lista de ventanas, bandeja del sistema, reloj y acciones. Todo se configura con `xfconf-query -c xfce4-panel`.
+- **Barra superior mínima** (`1280x28`): solo botón `⌘` (Whisker Menu), bandeja del sistema y reloj. Sin lanzadores ni lista de ventanas.
+- **Dock inferior:** `plank` centrado, con zoom al pasar el ratón. Incluye un primer icono «Menú» que abre Whisker, además de Brave, VS Code, Nemo, Celluloid, RustDesk, cámara, Thunderbird, Calendario y visor. Se configura con [`dotfiles/plank/configurar-plank.sh`](../dotfiles/plank/configurar-plank.sh).
 - **Escritorio:** `nemo-desktop` para los iconos y el fondo.
 - **Efectos:** Compiz con `cube`, `wobbly`, `animation`, `fade`, `expo` y `scale` (verificados en el log de Compiz).
 - **Atajos:** los mismos que en Cinnamon, pero aplicados con [`dotfiles/compiz/atajos-mac.sh`](../dotfiles/compiz/atajos-mac.sh). **Compiz lee los atajos de `org.gnome.desktop.wm.keybindings`**, no de `org.compiz.*`: escribir en las claves de Compiz no tiene efecto en Linux Mint 24.04.
@@ -134,7 +135,7 @@ dotfiles/compiz/atajos-mac.sh
 compiz --replace --sm-disable &
 ```
 
-El toque de `⌘` usa `xcape -e 'Control_L=Menu'` y [`dotfiles/compiz/menu-mac.py`](../dotfiles/compiz/menu-mac.py), que abre Whisker al recibir `Menu`. Ambos se lanzan desde [`dotfiles/compiz/iniciar-atajos-mac.sh`](../dotfiles/compiz/iniciar-atajos-mac.sh).
+El toque de `⌘` usa `xcape -e 'Control_L=Menu'` y [`dotfiles/compiz/menu-mac.py`](../dotfiles/compiz/menu-mac.py), que abre Whisker al recibir `Menu`. Ambos se lanzan desde [`dotfiles/compiz/iniciar-atajos-mac.sh`](../dotfiles/compiz/iniciar-atajos-mac.sh). El menú también se puede abrir con el primer icono del dock o con `xfce4-popup-whiskermenu`.
 
 | Tecla física | Acción en Compiz |
 | ------------ | ---------------- |
@@ -149,7 +150,7 @@ El toque de `⌘` usa `xcape -e 'Control_L=Menu'` y [`dotfiles/compiz/menu-mac.p
 El inicio automático está en `~/.config/autostart/compiz-mac.desktop`, que ejecuta `~/.local/bin/iniciar-compiz-mac`:
 
 ```bash
-# Probar ahora mismo
+# Probar ahora mismo (lanza Compiz, panel, nemo-desktop, Plank y los atajos)
 ~/.local/bin/iniciar-compiz-mac
 
 # Cubo: Ctrl+Alt+↓ (flechas para girar, Esc para salir)

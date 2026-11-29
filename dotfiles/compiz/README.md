@@ -10,6 +10,7 @@ se comporte como macOS en el MacBook Pro A1278.
 | `atajos-mac.sh` | Aplica los atajos estilo Mac en `org.gnome.desktop.wm.keybindings`. |
 | `menu-mac.py` | Abre Whisker Menu cuando recibe la tecla `Menu`. |
 | `iniciar-atajos-mac.sh` | Lanza `xcape` y `menu-mac.py` al iniciar sesión. |
+| `iniciar-compiz-mac.sh` | Arranca Compiz, panel, `nemo-desktop`, Plank y los atajos. |
 
 ## Punto clave: dónde se guardan los atajos
 
@@ -49,11 +50,13 @@ sudo apt install xcape compiz compiz-plugins \
 cp dotfiles/compiz/atajos-mac.sh ~/.local/bin/atajos-mac.sh
 cp dotfiles/compiz/menu-mac.py ~/.local/bin/menu-mac.py
 cp dotfiles/compiz/iniciar-atajos-mac.sh ~/.local/bin/iniciar-atajos-mac
-chmod +x ~/.local/bin/atajos-mac.sh ~/.local/bin/menu-mac.py ~/.local/bin/iniciar-atajos-mac
+cp dotfiles/compiz/iniciar-compiz-mac.sh ~/.local/bin/iniciar-compiz-mac
+chmod +x ~/.local/bin/atajos-mac.sh ~/.local/bin/menu-mac.py \
+  ~/.local/bin/iniciar-atajos-mac ~/.local/bin/iniciar-compiz-mac
 
+dotfiles/plank/configurar-plank.sh
 ~/.local/bin/atajos-mac.sh
-~/.local/bin/iniciar-atajos-mac
-compiz --replace --sm-disable &
+~/.local/bin/iniciar-compiz-mac
 ```
 
 `~/.config/autostart/compiz-mac.desktop` llama a
