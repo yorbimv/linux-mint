@@ -48,3 +48,39 @@ copy_cfg() {
 }
 
 have() { command -v "$1" >/dev/null 2>&1; }
+
+# Prepara un montaje de nube oculto en ~/.nube/<nombre> y deja un enlace visible.
+# GVFS no muestra montajes cuyo path contiene un directorio que empieza por punto,
+# así las nubes dejan de aparecer en "Dispositivos" pero siguen siendo carpetas.
+preparar_montaje_nube() {
+  local visible="$1" hidden="$2"
+  mkdir -p "$hidden"
+  if [ -L "$visible" ] && [ "$(readlink "$visible")" = "$hidden" ]; then
+    note "enlace ya configurado: $visible"
+    return 0
+  fi
+  if have mountpoint && mountpoint -q "$visible" 2>/dev/null; then
+    warn "$visible está montado; para el servicio antes de reprocesar"
+    return 1
+  fi
+  if [ -e "$visible" ] || [ -L "$visible" ]; then
+    if [ -d "$visible" ] && [ -z "$(ls -A "$visible" 2>/dev/null)" ]; then
+      rmdir "$visible"
+    else
+      mv "$visible" "$visible.bak-$STAMP"
+      note "respaldo: $visible.bak-$STAMP"
+    fi
+  fi
+  ln -s "$hidden" "$visible"
+  note "$visible -> $hidden"
+}
+
+# Añade una carpeta visible a los marcadores de Nemo (si no está ya).
+nemo_bookmark() {
+  local visible="$1" bm="$HOME/.config/gtk-3.0/bookmarks" uri
+  mkdir -p "$(dirname "$bm")"
+  [ -e "$bm" ] || : > "$bm"
+  uri="file://$(python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1], safe="/"))' "$visible")"
+  grep -Fxq "$uri" "$bm" 2>/dev/null || printf '%s\n' "$uri" >> "$bm"
+  note "marcador: $uri"
+}

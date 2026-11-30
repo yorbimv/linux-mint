@@ -32,7 +32,7 @@
 
 Guía y dotfiles para dejar este MacBook con Linux Mint **listo para trabajar desde cero**.
 
-El tutorial empieza por lo básico: **necesitas un USB y descargar la imagen de Linux Mint**. Después se instala el sistema y este repo aplica toda la configuración del equipo: WiFi Broadcom BCM4331, teclado Mac español, trackpad, atajos estilo macOS, aplicaciones, entorno de desarrollo y RustDesk.
+El tutorial empieza por lo básico: **necesitas un USB y descargar la imagen de Linux Mint**. Después se instala el sistema y este repo aplica toda la configuración del equipo: WiFi Broadcom BCM4331, teclado Mac español, trackpad, atajos estilo macOS, efectos de Cinnamon/Muffin, aplicaciones, nubes como carpetas, entorno de desarrollo y RustDesk.
 
 Los scripts son idempotentes: se pueden volver a ejecutar sin romper nada.
 

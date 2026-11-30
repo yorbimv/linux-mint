@@ -99,7 +99,7 @@ bash scripts/apps/guvcview.sh
 - Se instala en `~/.local/bin` **sin sudo**, igual que los clientes de nube: `apt-get download` + `dpkg-deb -x`, con `LD_LIBRARY_PATH="$HOME/.local/lib"` en el wrapper.
 - Dependencias que hubo que añadir a mano: `libguvcview-2.1-2t64`, `libgsl27` (`libgsl.so.27`), `libgslcblas0` (`libgslcblas.so.0`) y `v4l-utils` (`v4l2-ctl`).
 - El lanzador usa `-d /dev/video0 -a none`. El `-a none` evita los errores de JACK/ALSA ("*jack server is not running*"); la cámara no lleva micrófono útil en este modelo.
-- **No abrir dos instancias a la vez**: la segunda dice `libv4l2: error setting pixformat: Dispositivo o recurso ocupado`. Cierra la primera o `pkill -x guvcview-bin`.
+- **No abrir dos instancias a la vez**: el wrapper detecta una instancia activa y levanta su ventana en vez de lanzar otro proceso (un segundo proceso dejaba el device ocupado y terminaba en segfault). Para cerrarla: `pkill -x guvcview-bin`.
 - Se descartó **Cheese**: arrastra demasiadas dependencias (Clutter, GStreamer, `libcheese*`) para instalarlo sin sudo.
 
 ### Verificar
@@ -163,7 +163,7 @@ sudo apt-get install -y $(grep -vE '^\s*(#|$)' paquetes/apt-extra.txt | tr '\n' 
 
 ## Nube
 
-- **[Google Drive y OneDrive](nube.md)** — una carpeta por cuenta con su correo y `~/OneDrive` en Nemo, instaladas sin sudo con rclone.
+- **[Google Drive y OneDrive](nube.md)** — montajes reales en `~/.nube/...` y enlaces visibles en `~/`, instalados sin sudo con rclone; aparecen como carpetas en Nemo, no como dispositivos.
 - **[Cámara FaceTime HD](#cámara-facetime-hd-guvcview)** — visor guvcview y `v4l2-ctl` en `~/.local`, sin sudo.
 
 ## Siguiente paso

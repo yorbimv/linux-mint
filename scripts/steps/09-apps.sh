@@ -20,6 +20,11 @@ echo "• Visor de cámara guvcview (en ~/.local, sin sudo)"
 ask "  ¿Instalar guvcview y v4l-utils?" && bash "$REPO/scripts/apps/guvcview.sh"
 
 echo
+echo "• Nubes (Google Drive/OneDrive) como carpetas en Nemo, no como dispositivos"
+echo "  La autorización OAuth es manual: scripts/apps/google-drive.sh y onedrive.sh"
+bash "$REPO/scripts/apps/nemo-nube.sh"
+
+echo
 [ -f "$F" ] && note "Otras apps en paquetes/apt-extra.txt:"
 [ -f "$F" ] && grep -vE '^\s*(#|$)' "$F" | sed 's/^/    /'
 [ -f "$F" ] && ask "  ¿Instalar esas utilidades?" && apt_install $(grep -vE '^\s*(#|$)' "$F" | tr '\n' ' ')

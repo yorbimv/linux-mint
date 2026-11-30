@@ -50,6 +50,16 @@ cat > "$BIN/guvcview" <<'EOF'
 #!/bin/sh
 # guvcview instalado en ~/.local sin sudo; librerías en ~/.local/lib
 export LD_LIBRARY_PATH="$HOME/.local/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+# Si ya hay una instancia, levantar su ventana en vez de abrir otra:
+# un segundo proceso deja el device ocupado y termina en segfault.
+if command -v pgrep >/dev/null 2>&1 && pgrep -x guvcview-bin >/dev/null 2>&1; then
+    if command -v wmctrl >/dev/null 2>&1; then
+        win=$(wmctrl -l | grep -i 'Guvcview.*fps' | head -1 | awk '{print $1}')
+        [ -n "$win" ] || win=$(wmctrl -l | grep -i 'Guvcview' | grep -v 'Video Capture' | head -1 | awk '{print $1}')
+        [ -n "$win" ] && wmctrl -i -a "$win"
+    fi
+    exit 0
+fi
 exec "$HOME/.local/bin/guvcview-bin" "$@"
 EOF
 chmod +x "$BIN/guvcview"

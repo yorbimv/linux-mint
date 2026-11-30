@@ -64,7 +64,7 @@ timedatectl                            # hora y zona (America/Mexico_City)
 
 ## Preferencias del escritorio
 
-Los ajustes reales de Cinnamon (tema, iconos, panel, fondo, efectos, trackpad y energía) están en [preferencias.md](preferencias.md). Se pueden volcar y restaurar con `dconf`:
+Los ajustes reales de Cinnamon (tema, iconos, panel, fondo, efectos, trackpad y energía) están en [preferencias.md](preferencias.md). Los efectos de ventana y las extensiones están en [efectos.md](efectos.md). Se pueden volcar y restaurar con `dconf`:
 
 ```bash
 dconf dump /org/cinnamon/ > mi-cinnamon.ini

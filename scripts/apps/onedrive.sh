@@ -1,19 +1,20 @@
 #!/usr/bin/env bash
-# Instalar y montar OneDrive con rclone en ~/.local/bin SIN sudo.
+# Instalar y montar OneDrive con rclone en ~/.local SIN sudo.
 # Uso: bash scripts/apps/onedrive.sh
+# El montaje real queda en ~/.nube/OneDrive; en ~/OneDrive queda un enlace visible.
 # Requiere: rclone (ver scripts/apps/google-drive.sh) ya instalado en ~/.local/bin.
 set -euo pipefail
+source "$(dirname "$0")/../lib.sh"
 
 RCLONE="$HOME/.local/bin/rclone"
-MNT_DIR="$HOME/OneDrive"
+VISIBLE="$HOME/OneDrive"
+HIDDEN="$HOME/.nube/OneDrive"
 UNIT="$HOME/.config/systemd/user/rclone-onedrive.service"
 
 if [ ! -x "$RCLONE" ]; then
     echo "ERROR: falta rclone. Ejecuta primero: bash scripts/apps/google-drive.sh"
     exit 1
 fi
-
-mkdir -p "$MNT_DIR"
 
 echo "=== Autorización (solo la primera vez) ==="
 echo "  $RCLONE authorize onedrive"
@@ -25,17 +26,22 @@ echo "  drive_type = personal"
 echo "  drive_id = <ID de https://graph.microsoft.com/v1.0/me/drive>"
 echo "  chmod 600 ~/.config/rclone/rclone.conf"
 echo
+
+# Montaje oculto + enlace visible (evita que GVFS lo liste en "Dispositivos").
+preparar_montaje_nube "$VISIBLE" "$HIDDEN"
+nemo_bookmark "$VISIBLE"
+
 echo "=== Servicio de usuario ==="
 mkdir -p "$(dirname "$UNIT")"
 cat > "$UNIT" <<'EOF'
 [Unit]
-Description=Montar OneDrive (rclone) en ~/OneDrive
+Description=Montar OneDrive (rclone) en ~/.nube/OneDrive
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-ExecStart=%h/.local/bin/rclone mount onedrive: "%h/OneDrive" \
+ExecStart=%h/.local/bin/rclone mount onedrive: "%h/.nube/OneDrive" \
   --vfs-cache-mode writes \
   --vfs-cache-max-age 24h \
   --dir-cache-time 72h \
@@ -43,7 +49,7 @@ ExecStart=%h/.local/bin/rclone mount onedrive: "%h/OneDrive" \
   --umask 002 \
   --timeout 1h \
   --retries 3
-ExecStop=-/bin/fusermount -uz "%h/OneDrive"
+ExecStop=-/bin/fusermount -uz "%h/.nube/OneDrive"
 Restart=on-failure
 RestartSec=10
 

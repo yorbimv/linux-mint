@@ -1,19 +1,21 @@
 #!/usr/bin/env bash
-# Instalar el cliente de Google Drive (rclone) en ~/.local/bin SIN sudo.
-# Uso: bash scripts/apps/google-drive.sh
+# Instalar rclone y montar Google Drive en ~/.local SIN sudo.
+# Uso: bash scripts/apps/google-drive.sh "$HOME/<correo>" gdrive
+# El montaje real queda en ~/.nube/<correo>; en ~/ queda un enlace visible.
 # Requiere: curl, unzip (ya presentes en Linux Mint).
 # La autorización OAuth se hace una sola vez con: rclone authorize drive
 set -euo pipefail
+source "$(dirname "$0")/../lib.sh"
 
 RCLONE_URL="https://downloads.rclone.org/rclone-current-linux-amd64.zip"
 BIN_DIR="$HOME/.local/bin"
-# Por convención en este equipo, cada cuenta se monta en una carpeta con su correo.
-# Cambia MNT_DIR por el correo de la cuenta antes de autorizar.
-MNT_DIR="${1:-$HOME/Google Drive}"
+VISIBLE="${1:-$HOME/Google Drive}"
 REMOTE="${2:-gdrive}"
+NAME="$(basename "$VISIBLE")"
+HIDDEN="$HOME/.nube/$NAME"
 UNIT="$HOME/.config/systemd/user/rclone-${REMOTE}.service"
 
-mkdir -p "$BIN_DIR" "$MNT_DIR"
+mkdir -p "$BIN_DIR" "$HOME/.nube"
 
 if [ -x "$BIN_DIR/rclone" ]; then
     echo "rclone ya está instalado: $($BIN_DIR/rclone version | head -1)"
@@ -35,17 +37,21 @@ if ! grep -q '\.local/bin' "$HOME/.profile" 2>/dev/null; then
     printf '\n# Clientes de nube instalados sin sudo\nif [ -d "$HOME/.local/bin" ] ; then\n    PATH="$HOME/.local/bin:$PATH"\nfi\n' >> "$HOME/.profile"
 fi
 
+# Montaje oculto + enlace visible (evita que GVFS lo liste en "Dispositivos").
+preparar_montaje_nube "$VISIBLE" "$HIDDEN"
+nemo_bookmark "$VISIBLE"
+
 echo "Creando $UNIT ..."
 mkdir -p "$(dirname "$UNIT")"
 cat > "$UNIT" <<EOF
 [Unit]
-Description=Montar cuenta de Google Drive (rclone) en ${MNT_DIR}
+Description=Montar Google Drive (rclone) en ~/.nube/${NAME}
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-ExecStart=%h/.local/bin/rclone mount ${REMOTE}: "${MNT_DIR}" \\
+ExecStart=%h/.local/bin/rclone mount ${REMOTE}: "%h/.nube/${NAME}" \\
   --vfs-cache-mode writes \\
   --vfs-cache-max-age 24h \\
   --dir-cache-time 72h \\
@@ -53,7 +59,7 @@ ExecStart=%h/.local/bin/rclone mount ${REMOTE}: "${MNT_DIR}" \\
   --umask 002 \\
   --timeout 1h \\
   --retries 3
-ExecStop=-/bin/fusermount -uz "${MNT_DIR}"
+ExecStop=-/bin/fusermount -uz "%h/.nube/${NAME}"
 Restart=on-failure
 RestartSec=10
 
@@ -62,7 +68,7 @@ WantedBy=default.target
 EOF
 
 systemctl --user daemon-reload
-systemctl --user enable "${REMOTE}.service" 2>/dev/null || systemctl --user enable "$(basename "$UNIT")"
+systemctl --user enable "$(basename "$UNIT")"
 
 echo
 echo "=== Autorización (solo la primera vez) ==="

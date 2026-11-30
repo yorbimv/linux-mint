@@ -40,6 +40,10 @@ gsettings get org.gnome.desktop.interface enable-animations      # true
 
 El paso `08-cinnamon` de `install.sh` aplica este script aunque no se restaure el volcado completo [`dconf-cinnamon.ini`](../dotfiles/cinnamon/dconf-cinnamon.ini), que también incluye estas claves. Si no se aprecia el cambio, reinicia Cinnamon con `cinnamon --replace &` o `Ctrl+Alt+Esc`.
 
+## Efectos de ventana
+
+Además de las animaciones nativas, hay cinco extensiones activas (cubo, wobble, lámpara mágica, Burn My Windows y clics). El detalle, el catálogo de los 28 efectos y cómo reaplicarlos están en [efectos.md](efectos.md). Se instalan con `./install.sh 13`.
+
 ## Panel
 
 - Un solo panel, **abajo**, con: menú, lanzadores, lista de ventanas, bandeja del sistema y reloj.

@@ -1,19 +1,30 @@
 # Nube: Google Drive (3 cuentas) y OneDrive
 
-Cada cuenta se monta en una carpeta con **su correo como nombre**, y aparece en el panel lateral de **Nemo**. Los correos reales se omiten aquí porque el repo es público: sustitúyelos por los tuyos al seguir la guía.
+Cada cuenta se monta en `~/.nube/<correo>` y en `~/` queda un **enlace** con su correo como nombre. Ese enlace se registra como marcador de **Nemo**, así aparece como carpeta y no como dispositivo montable. Los correos reales se omiten aquí porque el repo es público: sustitúyelos por los tuyos al seguir la guía.
 
 > Instalado en `~/.local/bin` **sin sudo** porque en este equipo el diálogo de zenity para la contraseña de sudo no responde. `~/.profile` ya añade `~/.local/bin` al `PATH` en sesiones nuevas; en el shell actual usa la ruta absoluta.
 
 ## Resumen
 
-| Cuenta | Remote | Carpeta | Servicio (systemd --user) | Estado |
-| ------ | ------ | ------- | ------------------------- | ------ |
-| Google Drive 1 | `gdrive` | `~/<correo-1>` | `rclone-gdrive.service` | active + enabled |
-| Google Drive 2 | `gdrive2` | `~/<correo-2>` | `rclone-gdrive2.service` | active + enabled |
-| Google Drive 3 | `gdrive3` | `~/<correo-3>` | `rclone-gdrive3.service` | active + enabled |
-| OneDrive | `onedrive` | `~/OneDrive` | `rclone-onedrive.service` | active + enabled |
+| Cuenta | Remote | Enlace visible | Montaje real | Servicio (systemd --user) | Estado |
+| ------ | ------ | -------------- | ------------ | ------------------------- | ------ |
+| Google Drive 1 | `gdrive` | `~/<correo-1>` | `~/.nube/<correo-1>` | `rclone-gdrive.service` | active + enabled |
+| Google Drive 2 | `gdrive2` | `~/<correo-2>` | `~/.nube/<correo-2>` | `rclone-gdrive2.service` | active + enabled |
+| Google Drive 3 | `gdrive3` | `~/<correo-3>` | `~/.nube/<correo-3>` | `rclone-gdrive3.service` | active + enabled |
+| OneDrive | `onedrive` | `~/OneDrive` | `~/.nube/OneDrive` | `rclone-onedrive.service` | active + enabled |
 
 Todas son carpetas **FUSE montadas bajo demanda** con rclone: los archivos están en la nube y se descargan al abrirlos (no ocupan espacio local). Configuración en `~/.config/rclone/rclone.conf` (permisos `600`, contiene los tokens — **no subir al repo**).
+
+### Por qué no aparecen en «Dispositivos»
+
+GVFS oculta cualquier montaje cuyo path contenga un directorio que empiece por punto. Al montar en `~/.nube/...` y dejar enlaces en `~/`, Nemo ya no añade las nubes a la sección **Dispositivos**: solo las ves como carpetas en **Marcadores**. El script [`scripts/apps/nemo-nube.sh`](../scripts/apps/nemo-nube.sh) fija además:
+
+```bash
+gsettings set org.nemo.desktop volumes-visible false
+gsettings set org.nemo.desktop show-orphaned-desktop-icons false
+```
+
+y genera un marcador por cada enlace de `~/.nube`. vuelve a ejecutarlo después de montar una cuenta nueva.
 
 ## Google Drive (rclone v1.76.0)
 
@@ -53,8 +64,8 @@ Repite con un remote nuevo (`gdrive4`, `gdrive5`…) y su propia carpeta con el 
 
 ```bash
 ~/.local/bin/rclone authorize drive
-mkdir -p "$HOME/<correo-nuevo>"
 bash scripts/apps/google-drive.sh "$HOME/<correo-nuevo>" gdrive4
+bash scripts/apps/nemo-nube.sh
 ```
 
 **Usa «Usar otra cuenta» en el navegador** para no autorizar la misma cuenta dos veces. Después añade el bookmark con el correo codificado (`@` → `%40`).
@@ -69,10 +80,12 @@ Si cambias el nombre de la carpeta (por ejemplo al correo), hay que parar el ser
 
 ```bash
 systemctl --user stop rclone-gdrive.service
-fusermount -uz "$HOME/Google Drive"
-mv "$HOME/Google Drive" "$HOME/<correo>"
-sed -i 's|%h/Google Drive|%h/<correo>|g' ~/.config/systemd/user/rclone-gdrive.service
-# Bookmark: file:///home/yorbimv/<correo%40dominio>
+fusermount -uz "$HOME/.nube/Google Drive" 2>/dev/null || true
+mv "$HOME/.nube/Google Drive" "$HOME/.nube/<correo>"
+rm -f "$HOME/Google Drive"
+ln -s "$HOME/.nube/<correo>" "$HOME/<correo>"
+sed -i 's|%h/.nube/Google Drive|%h/.nube/<correo>|g' ~/.config/systemd/user/rclone-gdrive.service
+bash scripts/apps/nemo-nube.sh
 systemctl --user daemon-reload
 systemctl --user start rclone-gdrive.service
 ```
@@ -131,11 +144,12 @@ y se copia el campo `id` en `drive_id`.
 
 ```bash
 bash scripts/apps/onedrive.sh
+bash scripts/apps/nemo-nube.sh
 ```
 
 ## Bookmarks de Nemo
 
-Una entrada por carpeta en `~/.config/gtk-3.0/bookmarks`, con `@` codificado como `%40`:
+Una entrada por enlace visible en `~/.config/gtk-3.0/bookmarks`, generada por `scripts/apps/nemo-nube.sh` (`@` queda codificado como `%40`):
 
 ```
 file:///<home>/<correo-1>%40gmail.com
