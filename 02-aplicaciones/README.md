@@ -163,7 +163,7 @@ sudo apt-get install -y $(grep -vE '^\s*(#|$)' paquetes/apt-extra.txt | tr '\n' 
 
 ## Nube
 
-- **[Google Drive y OneDrive](nube.md)** — montajes reales en `~/.nube/...` y enlaces visibles en `~/`, instalados sin sudo con rclone; aparecen como carpetas en Nemo, no como dispositivos.
+- **[Google Drive y OneDrive](nube.md)** — montajes reales en `~/.nube/...` y enlaces visibles en `~/`, instalados sin sudo con rclone; aparecen como carpetas en Nemo, con icono de Drive/OneDrive y sin sección «Dispositivos».
 - **[Cámara FaceTime HD](#cámara-facetime-hd-guvcview)** — visor guvcview y `v4l2-ctl` en `~/.local`, sin sudo.
 
 ## Siguiente paso

@@ -7,6 +7,7 @@ baobab            # analizador de uso de disco
 bulky             # renombrar archivos en lote
 file-roller       # gestor de archivos comprimidos
 ffmpegthumbnailer # miniaturas de vídeo en Nemo
+papirus-icon-theme # iconos de Drive/OneDrive para las carpetas de la nube
 exfat-fuse        # leer/escribir tarjetas exFAT
 exfatprogs        # herramientas exFAT
 ntfs-3g           # leer/escribir discos NTFS

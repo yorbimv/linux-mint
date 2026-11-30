@@ -24,7 +24,20 @@ gsettings set org.nemo.desktop volumes-visible false
 gsettings set org.nemo.desktop show-orphaned-desktop-icons false
 ```
 
-y genera un marcador por cada enlace de `~/.nube`. vuelve a ejecutarlo después de montar una cuenta nueva.
+y genera un marcador por cada enlace de `~/.nube`. Vuelve a ejecutarlo después de montar una cuenta nueva.
+
+### Icono de las carpetas
+
+Las tres cuentas de Google Drive muestran el logo a color de Drive y `OneDrive` el suyo propio. Se aplica con `gio set` sobre el **enlace visible**, como metadato `metadata::custom-icon`; no se escribe nada dentro del montaje:
+
+```bash
+gio set -t string "$HOME/<correo>" metadata::custom-icon \
+  "file:///usr/share/icons/Papirus/64x64/apps/google-drive.svg"
+gio set -t string "$HOME/OneDrive" metadata::custom-icon \
+  "file:///usr/share/icons/Papirus/64x64/apps/ms-onedrive.svg"
+```
+
+Los iconos vienen del paquete `papirus-icon-theme` (ya incluido en `paquetes/apt-extra.txt`) y `scripts/apps/nemo-nube.sh` los reaplica a todas las carpetas de `~/.nube`. Si prefieres una carpeta con el distintivo en vez del logo, sustituye las rutas por `/usr/share/icons/Papirus/64x64/places/folder-palebrown-google-drive.svg` y `folder-palebrown-onedrive.svg`. Si Nemo tenía la ventana abierta antes, ciérrala y vuelve a abrirla para verlos. El logo se ve en la **vista de carpetas**; los marcadores de la barra lateral pueden seguir con el icono genérico, es una limitación de Nemo.
 
 ## Google Drive (rclone v1.76.0)
 
@@ -68,7 +81,7 @@ bash scripts/apps/google-drive.sh "$HOME/<correo-nuevo>" gdrive4
 bash scripts/apps/nemo-nube.sh
 ```
 
-**Usa «Usar otra cuenta» en el navegador** para no autorizar la misma cuenta dos veces. Después añade el bookmark con el correo codificado (`@` → `%40`).
+**Usa «Usar otra cuenta» en el navegador** para no autorizar la misma cuenta dos veces. Después ejecuta `bash scripts/apps/nemo-nube.sh`: añade el bookmark (con `@` codificado como `%40`) y le pone el icono de Drive.
 
 > **Cómo saber si es cuenta distinta:** Google emite un `refresh_token` nuevo en cada autorización, así que comparar tokens no sirve. Compara los **IDs de archivo**: `rclone lsjson gdrive: --max-depth 1` contra `rclone lsjson gdrive4: --max-depth 1`. Si los IDs coinciden, autorizaste la misma cuenta otra vez. Para saber el correo de un remote, refresca el token con `rclone about <remote>:` y consulta `https://www.googleapis.com/drive/v3/about?fields=user(emailAddress,displayName)` con el `access_token` (espaciando llamadas: la API tiene cuota por minuto).
 
