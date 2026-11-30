@@ -32,8 +32,10 @@ preparar_montaje_nube "$VISIBLE" "$HIDDEN"
 nemo_bookmark "$VISIBLE"
 
 echo "=== Servicio de usuario ==="
+# 5580 queda reservado para OneDrive (Google Drive usa 5572-5574).
+RC_PORT=5580
 mkdir -p "$(dirname "$UNIT")"
-cat > "$UNIT" <<'EOF'
+cat > "$UNIT" <<EOF
 [Unit]
 Description=Montar OneDrive (rclone) en ~/.nube/OneDrive
 After=network-online.target
@@ -48,7 +50,10 @@ ExecStart=%h/.local/bin/rclone mount onedrive: "%h/.nube/OneDrive" \
   --poll-interval 1m \
   --umask 002 \
   --timeout 1h \
-  --retries 3
+  --retries 3 \
+  --rc \
+  --rc-addr 127.0.0.1:${RC_PORT} \
+  --rc-no-auth
 ExecStop=-/bin/fusermount -uz "%h/.nube/OneDrive"
 Restart=on-failure
 RestartSec=10

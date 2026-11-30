@@ -46,7 +46,8 @@ Además de las animaciones nativas, hay cinco extensiones activas (cubo, wobble,
 
 ## Panel
 
-- Un solo panel, **abajo**, con: menú, lanzadores, lista de ventanas, bandeja del sistema y reloj.
+- Un solo panel, **abajo**, con: menú, lanzadores, lista de ventanas, bandeja del sistema, indicador de nubes y reloj.
+- El indicador de nubes (`cloud-sync@yorbimv`) cambia a flechas cuando hay transferencia; detalles en [nube.md](../02-aplicaciones/nube.md#indicador-en-el-panel-tipo-macos).
 - Configuración: `org.cinnamon panels-enabled = ['1:0:bottom']`.
 - Para reiniciar Cinnamon después de un cambio: `cinnamon --replace &` (o `Ctrl+Alt+Esc`).
 

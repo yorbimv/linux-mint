@@ -11,6 +11,8 @@
 .cache/
 .DS_Store
 Thumbs.db
+__pycache__/
+*.pyc
 
 # Datos que pueden ser privados.
 # Descomenta si NO quieres publicarlos en GitHub:

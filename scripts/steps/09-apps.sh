@@ -23,6 +23,9 @@ echo
 echo "• Nubes (Google Drive/OneDrive) como carpetas en Nemo, no como dispositivos"
 echo "  La autorización OAuth es manual: scripts/apps/google-drive.sh y onedrive.sh"
 bash "$REPO/scripts/apps/nemo-nube.sh"
+echo
+echo "• Indicador de sincronización en el panel de Cinnamon"
+bash "$REPO/scripts/cinnamon/instalar-applet-nubes.sh"
 
 echo
 [ -f "$F" ] && note "Otras apps en paquetes/apt-extra.txt:"

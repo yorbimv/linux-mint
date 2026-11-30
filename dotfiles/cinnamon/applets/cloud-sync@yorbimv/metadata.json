@@ -1,0 +1,11 @@
+{
+    "uuid": "cloud-sync@yorbimv",
+    "name": "Estado de nubes (rclone)",
+    "description": "Muestra en el panel si Google Drive u OneDrive están sincronizando",
+    "icon": "cloudstatus",
+    "version": "1.0",
+    "cinnamon-version": [
+        "6.6"
+    ],
+    "max-instances": 1
+}

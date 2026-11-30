@@ -41,6 +41,14 @@ fi
 preparar_montaje_nube "$VISIBLE" "$HIDDEN"
 nemo_bookmark "$VISIBLE"
 
+# Puerto local de estadísticas para el applet del panel (uno por remote).
+case "$REMOTE" in
+  gdrive)  RC_PORT=5572 ;;
+  gdrive2) RC_PORT=5573 ;;
+  gdrive3) RC_PORT=5574 ;;
+  *)       RC_PORT=5581; warn "Puerto rc genérico $RC_PORT: ajústalo si colisiona" ;;
+esac
+
 echo "Creando $UNIT ..."
 mkdir -p "$(dirname "$UNIT")"
 cat > "$UNIT" <<EOF
@@ -58,7 +66,10 @@ ExecStart=%h/.local/bin/rclone mount ${REMOTE}: "%h/.nube/${NAME}" \\
   --poll-interval 1m \\
   --umask 002 \\
   --timeout 1h \\
-  --retries 3
+  --retries 3 \\
+  --rc \\
+  --rc-addr 127.0.0.1:${RC_PORT} \\
+  --rc-no-auth
 ExecStop=-/bin/fusermount -uz "%h/.nube/${NAME}"
 Restart=on-failure
 RestartSec=10

@@ -39,6 +39,25 @@ gio set -t string "$HOME/OneDrive" metadata::custom-icon \
 
 Los iconos vienen del paquete `papirus-icon-theme` (ya incluido en `paquetes/apt-extra.txt`) y `scripts/apps/nemo-nube.sh` los reaplica a todas las carpetas de `~/.nube`. Si prefieres una carpeta con el distintivo en vez del logo, sustituye las rutas por `/usr/share/icons/Papirus/64x64/places/folder-palebrown-google-drive.svg` y `folder-palebrown-onedrive.svg`. Si Nemo tenía la ventana abierta antes, ciérrala y vuelve a abrirla para verlos. El logo se ve en la **vista de carpetas**; los marcadores de la barra lateral pueden seguir con el icono genérico, es una limitación de Nemo.
 
+### Indicador en el panel (tipo macOS)
+
+El applet `cloud-sync@yorbimv` añade una nube al panel de Cinnamon. Está en reposo con el icono de nube y cambia a las flechas de sincronización mientras hay transferencia. Al pasar el ratón muestra el estado de las cuatro cuentas; al hacer clic abre `~/.nube`.
+
+Para saber si hay transferencia, cada servicio de rclone expone sus estadísticas en `127.0.0.1` (no accesible desde la red):
+
+| Remote | Puerto rc |
+| ------ | --------- |
+| `gdrive` | `5572` |
+| `gdrive2` | `5573` |
+| `gdrive3` | `5574` |
+| `onedrive` | `5580` |
+
+Los servicios ya se generan con `--rc --rc-addr 127.0.0.1:<puerto> --rc-no-auth` desde `scripts/apps/google-drive.sh` y `scripts/apps/onedrive.sh`. El applet consulta `/core/stats`, detecta cambios en `totalBytes` y vuelve a «al día» 5 segundos después del último cambio (guarda el contador en `~/.cache/cloud-sync-status.json`).
+
+Se instala y activa con `bash scripts/cinnamon/instalar-applet-nubes.sh` (el paso `09-apps` de `install.sh` ya lo llama). Para verlo en el panel reinicia Cinnamon con `cinnamon --replace &`.
+
+> **Importante:** el indicador refleja las transferencias reales del montaje FUSE, igual que los clientes de nube de macOS. Como rclone monta bajo demanda, no hay un proceso que sincronice en segundo plano: el icono cambia cuando abres, guardas o subes archivos. No detecta cambios hechos desde la web u otro equipo hasta que Nemo vuelve a leer la carpeta.
+
 ## Google Drive (rclone v1.76.0)
 
 - Binario: `~/.local/bin/rclone`
