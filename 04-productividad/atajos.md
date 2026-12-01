@@ -71,6 +71,26 @@ Al hacer que **Option** funcione como **AltGr** (para escribir `@`, `#`, `€`�
 
 Los atajos de edición funcionan porque ⌘ emite `Control_L`: se probaron `⌘A` + `⌘C` en un campo de texto y el portapapeles devolvió el contenido seleccionado. No hace falta mapping adicional para `⌘C`, `⌘V`, `⌘Z`, `⌘⇧Z`, `⌘A`, `⌘S`, `⌘F`, `⌘P`, `⌘N` ni `⌘W`.
 
+## Archivos (Nemo)
+
+| Atajo     | Acción                          |
+| --------- | ------------------------------- |
+| `⌘⌫`      | Mover a la papelera             |
+| `Supr`    | Mover a la papelera (nativo)    |
+| `⇧Supr`   | Borrar definitivamente (nativo) |
+
+`⌘⌫` se añadió con un pequeño daemon de usuario: Nemo solo ata «Mover a la papelera» a `Supr` mediante un `GtkBindingSet` interno, y su archivo `accels/nemo` no puede ampliar esa acción. El daemon captura `Ctrl+BackSpace` **solo mientras Nemo tiene el foco** y envía `Supr`; al cambiar a otra aplicación libera la combinación, así que allí `Ctrl+⌫` sigue borrando palabras con normalidad.
+
+```bash
+./dotfiles/cinnamon/nemo-cmd-delete.sh              # activar
+./dotfiles/cinnamon/nemo-cmd-delete.sh --revertir   # desactivar
+```
+
+- Scripts: [`nemo-cmd-delete.sh`](../dotfiles/cinnamon/nemo-cmd-delete.sh) y [`nemo-cmd-delete.py`](../dotfiles/cinnamon/nemo-cmd-delete.py).
+- Dependencia: `python3-xlib` (ya incluida en [`paquetes/apt-extra.txt`](../paquetes/apt-extra.txt)).
+- Autostart: `~/.config/autostart/nemo-cmd-delete.desktop`.
+- No funciona en `nemo-desktop` (el escritorio); solo en ventanas del gestor de archivos.
+
 ## Atajos de escritorio estilo macOS (extra)
 
 Estos no son internos de cada aplicación: los gestiona Cinnamon.

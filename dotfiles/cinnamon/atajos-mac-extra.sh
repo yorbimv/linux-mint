@@ -31,6 +31,7 @@ if [[ "$MODO" == "--revertir" ]]; then
     gsettings set "$WM" switch-group-backward "['<Shift><Alt>Above_Tab']"
     gsettings set "$WM" switch-to-workspace-down "['<Super>Down', '<Control><Alt>Down']"
     rm -f "$BIN/mac-captura" "$BIN/mac-captura-area" "$BIN/mac-overview"
+    bash "$(dirname "$0")/nemo-cmd-delete.sh" --revertir
     echo "Atajos Mac extra restaurados a los valores de Cinnamon."
     exit 0
 fi

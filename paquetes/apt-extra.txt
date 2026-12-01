@@ -24,6 +24,7 @@ warpinator        # compartir archivos en la red local
 webapp-manager    # crear "apps" de sitios web
 neofetch          # resumen del sistema en la terminal
 xcape             # un toque de Cmd abre el menú (mantener = Ctrl)
+python3-xlib      # ⌘⌫ en Nemo (daemon que convierte Ctrl+BackSpace en Supr)
 
 # Opcionales que puedes añadir a mano (no instalados por defecto):
 # tree ripgrep htop gparted vlc gimp
