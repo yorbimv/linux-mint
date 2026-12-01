@@ -12,8 +12,13 @@ echo "• Visual Studio Code estable (repositorio oficial de Microsoft)"
 ask "  ¿Instalar VS Code?" && sudo bash "$REPO/scripts/apps/vscode.sh"
 
 echo
-echo "• Google Chrome (Flatpak de usuario, sin sudo)"
-ask "  ¿Instalar Google Chrome?" && bash "$REPO/scripts/apps/chrome.sh"
+echo "• Google Chrome oficial (deb de Google en ~/.local, sin sudo)"
+echo "  Descarga previa: https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb"
+ask "  ¿Instalar/actualizar Google Chrome?" && bash "$REPO/scripts/apps/chrome.sh"
+
+echo
+echo "• Google Chrome Flatpak (alternativa sin sudo, paquete no verificado)"
+ask "  ¿Instalar la alternativa Flatpak?" && bash "$REPO/scripts/apps/chrome-flatpak.sh"
 
 echo
 echo "• Firefox + locales en español"
@@ -38,6 +43,6 @@ echo
 
 echo
 if have flatpak; then
-  note "Flatpak disponible. Apps flatpak del repo en paquetes/flatpak.txt (Chrome se instala arriba)"
+  note "Flatpak disponible. Inventario en paquetes/flatpak.txt (Chrome usa el deb oficial)"
 fi
 ok "Aplicaciones listas."

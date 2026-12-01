@@ -1,3 +1,4 @@
-# Apps Flatpak instaladas a nivel de usuario (sin sudo)
-# Se instalan desde Flathub con scripts/apps/chrome.sh y se actualizan con flatpak update.
-com.google.Chrome
+# Apps Flatpak instaladas a nivel de usuario.
+# Actualmente: ninguna. Google Chrome usa el .deb oficial (scripts/apps/chrome.sh).
+# Alternativa opcional sin sudo: scripts/apps/chrome-flatpak.sh (com.google.Chrome).
+# Se actualizan con: flatpak update

@@ -8,7 +8,7 @@ Todo lo que está instalado fuera de lo que trae Linux Mint de fábrica. El paso
 | ------------------- | -------------- | ------------------------------- |
 | Brave Browser       | 1.99.55        | repo apt oficial de Brave       |
 | Firefox             | 159.0.1        | repos de Linux Mint             |
-| Google Chrome       | 158.0.8127.88  | Flathub (`flatpak --user`, sin sudo) |
+| Google Chrome       | 158.0.8127.88  | `.deb` oficial de Google extraído en `~/.local` (sin sudo) |
 | Visual Studio Code  | 1.146.0        | repo apt oficial de Microsoft   |
 | Thunderbird         | 153.6.0esr     | repos de Linux Mint             |
 | RustDesk            | 1.5.3          | `.deb` oficial de GitHub        |
@@ -23,7 +23,7 @@ Todo lo que está instalado fuera de lo que trae Linux Mint de fábrica. El paso
 | Warpinator          | —              | repos de Linux Mint             |
 | Web App Manager     | —              | repos de Linux Mint             |
 
-Casi todo viene de `apt` o de un `.deb` oficial. La única app **Flatpak** es Google Chrome: se instala a nivel de usuario porque en este equipo el diálogo de `sudo` no responde. No hay **Snap**.
+Casi todo viene de `apt` o de un `.deb` oficial. Google Chrome usa el **`.deb` oficial de Google** extraído en `~/.local` (sin sudo, porque aquí el diálogo de contraseña no responde). No hay apps **Flatpak** ni **Snap** instaladas.
 
 ## Brave Browser
 
@@ -59,30 +59,53 @@ sudo apt-get install -y firefox firefox-locale-es firefox-locale-en
 - Se mantiene como navegador secundario (cuentas de trabajo, perfiles aislados).
 - El idioma de la interfaz se cambia en `about:preferences → General → Language`.
 
-## Google Chrome
+## Google Chrome (oficial)
 
-Instalado desde Flathub **a nivel de usuario**, sin sudo:
+Se usa el **`.deb` oficial de Google** (`google-chrome-stable`), descargado de `dl.google.com` y extraído en `~/.local/chrome-deb` con `dpkg-deb -x`. Es el binario de Google, sin envoltorios de terceros y sin sudo:
 
 ```bash
+# 1) descargar el .deb oficial
+wget -P ~/Descargas https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+
+# 2) instalarlo/actualizarlo en ~/.local
 bash scripts/apps/chrome.sh
-# o, equivalente:
-flatpak --user remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak --user install -y flathub com.google.Chrome
+# o indicando otra ruta:
+bash scripts/apps/chrome.sh ~/Descargas/google-chrome-stable_current_amd64.deb
 ```
 
-- Versión instalada: `158.0.8127.88`. Se actualiza con `flatpak update`.
-- El paquete de Flathub es un **envoltorio comunitario** (no verificado por Google) que ejecuta el binario oficial de Chrome; elegido porque `sudo` requiere un diálogo que no responde en este equipo.
-- Lanzador del menú: `com.google.Chrome.desktop` (exportado a `~/.local/share/flatpak/exports/share/applications`).
-- Wrapper para la terminal: `~/.local/bin/google-chrome` → `flatpak run com.google.Chrome`.
-- Inventario en [`paquetes/flatpak.txt`](../paquetes/flatpak.txt).
-- El navegador predeterminado sigue siendo Brave. Si quieres cambiarlo: `xdg-settings set default-web-browser com.google.Chrome.desktop`.
+- Versión instalada: `158.0.8127.88` (paquete `google-chrome-stable-158.0.8127.88-1`).
+- Script: [`scripts/apps/chrome.sh`](../scripts/apps/chrome.sh). Comprueba que el paquete sea `google-chrome-stable`, extrae el `.deb`, crea el lanzador, los iconos y el menú.
+- Binario: `~/.local/chrome-deb/opt/google/chrome/chrome`; wrapper en `~/.local/bin/google-chrome` (también `google-chrome-stable`).
+- Lanzador del menú: `~/.local/share/applications/google-chrome.desktop`, con el icono oficial de Chrome instalado en `~/.local/share/icons/hicolor`.
+- Las dependencias ya están en el sistema (los paquetes `t64` de Linux Mint 22 proporcionan `libasound2`, `libgtk-3-0`, etc.).
+- Para actualizar: descargar un `.deb` nuevo y repetir el script (con Chrome cerrado). El perfil se guarda en `~/.config/google-chrome`.
+- El navegador predeterminado sigue siendo Brave. Si quieres cambiarlo: `xdg-settings set default-web-browser google-chrome.desktop`.
 
 Verificación:
 
 ```bash
-flatpak run com.google.Chrome --version
 google-chrome --version
+# Google Chrome 158.0.8127.88
 ```
+
+### Instalación apt (opcional, con sudo)
+
+Si más adelante funciona el diálogo de contraseña, se puede pasar al repositorio apt oficial y actualizar con `apt`:
+
+```bash
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://dl.google.com/linux/linux_signing_key.pub \
+  | sudo gpg --dearmor -o /etc/apt/keyrings/google-chrome.gpg
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google-chrome.gpg] https://dl.google.com/linux/chrome/deb/ stable main" \
+  | sudo tee /etc/apt/sources.list.d/google-chrome.list
+sudo apt-get update && sudo apt-get install -y google-chrome-stable
+```
+
+La clave oficial tiene la huella `EB4C 1BFD 4F04 2F6D DDCC EC91 7721 F63B D38B 4796`.
+
+### Alternativa Flatpak (descartada)
+
+Antes se probó `com.google.Chrome` de Flathub: es un envoltorio comunitario **no verificado por Google** y se desinstaló al quedar operativo el `.deb`. El script de respaldo sigue en [`scripts/apps/chrome-flatpak.sh`](../scripts/apps/chrome-flatpak.sh) y el inventario en [`paquetes/flatpak.txt`](../paquetes/flatpak.txt). Para abrirlo sin instalarlo: `flatpak run com.google.Chrome`.
 
 ## Visual Studio Code
 
