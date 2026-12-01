@@ -1,0 +1,3 @@
+# Apps Flatpak instaladas a nivel de usuario (sin sudo)
+# Se instalan desde Flathub con scripts/apps/chrome.sh y se actualizan con flatpak update.
+com.google.Chrome

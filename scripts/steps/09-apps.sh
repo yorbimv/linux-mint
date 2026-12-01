@@ -12,6 +12,10 @@ echo "• Visual Studio Code estable (repositorio oficial de Microsoft)"
 ask "  ¿Instalar VS Code?" && sudo bash "$REPO/scripts/apps/vscode.sh"
 
 echo
+echo "• Google Chrome (Flatpak de usuario, sin sudo)"
+ask "  ¿Instalar Google Chrome?" && bash "$REPO/scripts/apps/chrome.sh"
+
+echo
 echo "• Firefox + locales en español"
 ask "  ¿Instalar/actualizar Firefox y sus locales?" && apt_install firefox firefox-locale-es firefox-locale-en
 
@@ -34,6 +38,6 @@ echo
 
 echo
 if have flatpak; then
-  note "Flatpak disponible. Apps flatpak del repo en paquetes/flatpak.txt"
+  note "Flatpak disponible. Apps flatpak del repo en paquetes/flatpak.txt (Chrome se instala arriba)"
 fi
 ok "Aplicaciones listas."

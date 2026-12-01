@@ -8,6 +8,7 @@ Todo lo que está instalado fuera de lo que trae Linux Mint de fábrica. El paso
 | ------------------- | -------------- | ------------------------------- |
 | Brave Browser       | 1.99.55        | repo apt oficial de Brave       |
 | Firefox             | 159.0.1        | repos de Linux Mint             |
+| Google Chrome       | 158.0.8127.88  | Flathub (`flatpak --user`, sin sudo) |
 | Visual Studio Code  | 1.146.0        | repo apt oficial de Microsoft   |
 | Thunderbird         | 153.6.0esr     | repos de Linux Mint             |
 | RustDesk            | 1.5.3          | `.deb` oficial de GitHub        |
@@ -22,7 +23,7 @@ Todo lo que está instalado fuera de lo que trae Linux Mint de fábrica. El paso
 | Warpinator          | —              | repos de Linux Mint             |
 | Web App Manager     | —              | repos de Linux Mint             |
 
-No hay paquetes **Flatpak** ni **Snap** instalados: todo lo de este equipo viene de `apt` o de un `.deb` oficial.
+Casi todo viene de `apt` o de un `.deb` oficial. La única app **Flatpak** es Google Chrome: se instala a nivel de usuario porque en este equipo el diálogo de `sudo` no responde. No hay **Snap**.
 
 ## Brave Browser
 
@@ -57,6 +58,31 @@ sudo apt-get install -y firefox firefox-locale-es firefox-locale-en
 
 - Se mantiene como navegador secundario (cuentas de trabajo, perfiles aislados).
 - El idioma de la interfaz se cambia en `about:preferences → General → Language`.
+
+## Google Chrome
+
+Instalado desde Flathub **a nivel de usuario**, sin sudo:
+
+```bash
+bash scripts/apps/chrome.sh
+# o, equivalente:
+flatpak --user remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak --user install -y flathub com.google.Chrome
+```
+
+- Versión instalada: `158.0.8127.88`. Se actualiza con `flatpak update`.
+- El paquete de Flathub es un **envoltorio comunitario** (no verificado por Google) que ejecuta el binario oficial de Chrome; elegido porque `sudo` requiere un diálogo que no responde en este equipo.
+- Lanzador del menú: `com.google.Chrome.desktop` (exportado a `~/.local/share/flatpak/exports/share/applications`).
+- Wrapper para la terminal: `~/.local/bin/google-chrome` → `flatpak run com.google.Chrome`.
+- Inventario en [`paquetes/flatpak.txt`](../paquetes/flatpak.txt).
+- El navegador predeterminado sigue siendo Brave. Si quieres cambiarlo: `xdg-settings set default-web-browser com.google.Chrome.desktop`.
+
+Verificación:
+
+```bash
+flatpak run com.google.Chrome --version
+google-chrome --version
+```
 
 ## Visual Studio Code
 
