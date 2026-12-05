@@ -11,7 +11,7 @@ note "Animaciones de ventanas activadas (Muffin + GTK)."
 bash "$REPO/dotfiles/cinnamon/animaciones.sh"
 
 echo
-note "Atajos: toque de ⌘ abre el menú · ⌘Q cerrar · ⌘M/⌘H minimizar · ⌘⇧M maximizar · ⌘Tab cambiar · ⌘←/→ media pantalla · Ctrl+←/→ escritorio · Ctrl+Shift+←/→ mover ventana · ⌘, Ajustes · ⌘Espacio vista · ⌘⇧3/4 capturas · ⌘⌥Esc monitor · ⌘⌫ papelera en Nemo"
+note "Atajos: toque de ⌘ abre el menú · ⌘Q cerrar · ⌘M/⌘H minimizar · ⌘⇧M maximizar · ⌘Tab cambiar · ⌘←/→ media pantalla · Ctrl+←/→ escritorio · Ctrl+Shift+←/→ mover ventana · ⌘, Ajustes · ⌘Espacio vista · ⌘⇧3/4 capturas · ⌘⌥Esc monitor · ⌘⌫ papelera en Nemo · ⌘T nueva pestaña de terminal"
 ask "¿Aplicar los atajos estilo macOS?" && {
   bash "$REPO/dotfiles/cinnamon/atajos-mac.sh"
   bash "$REPO/dotfiles/cinnamon/atajos-mac-extra.sh"

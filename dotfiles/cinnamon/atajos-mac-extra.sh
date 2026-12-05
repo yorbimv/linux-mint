@@ -22,11 +22,14 @@ MODO="${1:-aplicar}"
 
 mkdir -p "$BIN" "$CAP"
 
+TERM_KEYS='org.gnome.Terminal.Legacy.Keybindings:/org/gnome/terminal/legacy/keybindings/'
+
 if [[ "$MODO" == "--revertir" ]]; then
     gsettings set org.cinnamon.desktop.keybindings custom-list "@as []"
     for id in mac-ajustes mac-captura mac-captura-area mac-forzar-salida mac-overview; do
         gsettings reset-recursively "$CUSTOM/$id/" 2>/dev/null || true
     done
+    gsettings set "$TERM_KEYS" new-tab '<Control><Shift>t'
     gsettings set "$WM" switch-group "['<Alt>Above_Tab']"
     gsettings set "$WM" switch-group-backward "['<Shift><Alt>Above_Tab']"
     gsettings set "$WM" switch-to-workspace-down "['<Super>Down', '<Control><Alt>Down']"
@@ -80,9 +83,14 @@ gsettings set "$WM" switch-to-workspace-down "['<Super>Down', '<Control><Alt>Dow
 gsettings set "$WM" switch-group "['<Alt>Above_Tab', '<Control>grave']"
 gsettings set "$WM" switch-group-backward "['<Shift><Alt>Above_Tab', '<Shift><Control>grave']"
 
+# ⌘T: nueva pestaña en GNOME Terminal.
+# La tecla física ⌘ emite Control_L, así que el atajo real es Ctrl+T.
+gsettings set "$TERM_KEYS" new-tab '<Control>t'
+
 echo "Atajos Mac extra aplicados:"
 echo "  ⌘,        Ajustes de Cinnamon"
 echo "  ⌘Espacio  Vista de aplicaciones (nativa)"
 echo '  ⌘`        Ventanas de la misma app'
 echo "  ⌘⇧3/4     Captura completa / de área"
 echo "  ⌘⌥Esc     Monitor del sistema (forzar salida)"
+echo "  ⌘T        Nueva pestaña de terminal"

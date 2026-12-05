@@ -120,6 +120,7 @@ Se aplican con:
 
 | Atajo             | Acción                          |
 | ----------------- | ------------------------------- |
+| `⌘T`              | Nueva pestaña de terminal       |
 | `⌘C`              | Interrumpir el comando          |
 | `⌘D`              | Cerrar la terminal              |
 | `⌘L`              | Limpiar la pantalla             |
@@ -127,6 +128,8 @@ Se aplican con:
 | `⌘+` / `⌘-`       | Aumentar / reducir fuente       |
 | `⌘⇧C` / `⌘⇧V`     | Copiar / pegar en la terminal   |
 | `Ctrl+R`          | Buscar en el historial          |
+
+> `⌘T` se configura en GNOME Terminal como `new-tab = Ctrl+T`. La tecla física `⌘` emite `Control_L`, así que el atajo real es `Ctrl+T` y solo actúa con la terminal enfocada.
 
 ## Escritorio y sistema
 
