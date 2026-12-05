@@ -220,7 +220,7 @@ cd ~/Documentos/GitHub/linux-mint
 | USB       | ISO verificada, escritura con `dd`/Etcher, arranque `⌥` en el Mac             |
 | Sistema   | `apt` al día, DKMS, drivers propietarios, Cinnamon afinado                     |
 | Hardware  | WiFi BCM4331 con `wl`, teclado `es(mac)`, trackpad con clic derecho a 2 dedos, LED óptico del jack apagado |
-| Atajos    | Toque de `⌘` abre el menú, `⌘Q` cerrar, `⌘M`/`⌘H` minimizar, `⌘⇧M` maximizar, `⌘Tab`, `⌘←/→` media pantalla; `Ctrl+←/→` cambia de escritorio y `Ctrl+Shift+←/→` pasa la ventana a otro escritorio |
+| Atajos    | Toque de `⌘` abre el menú, `⌘Q` cerrar, `⌘M`/`⌘H` minimizar, `⌘⇧M` maximizar, `⌘Tab`, `⌘←/→` media pantalla; `Ctrl+←/→` cambia de escritorio y `Ctrl+Shift+←/→` pasa la ventana a otro escritorio. En la terminal: `⌘N`/`⌘T` ventana/pestaña, `⌘W` cerrar, `⌘F` buscar |
 | Apps      | Brave (repo apt oficial), Firefox, Thunderbird, RustDesk 1.5.x, VS Code, LibreOffice, Celluloid, guvcview (cámara) |
 | Nube      | Google Drive (3 cuentas, cada carpeta con su correo) y OneDrive en `~/OneDrive`, con rclone y autostart |
 | Dev       | git, GitHub CLI, build-essential, Python, OpenCode, Claude Code y VS Code     |

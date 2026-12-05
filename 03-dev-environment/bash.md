@@ -62,7 +62,7 @@ Comandos útiles:
 
 ```bash
 history | grep apt          # buscar en el historial
-Ctrl+R                      # búsqueda inversa
+⌘R                          # búsqueda inversa (⌘ emite Control)
 !!                          # repetir el último comando
 sudo !!                     # repetirlo con sudo
 ```

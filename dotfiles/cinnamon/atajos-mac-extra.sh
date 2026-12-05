@@ -29,7 +29,15 @@ if [[ "$MODO" == "--revertir" ]]; then
     for id in mac-ajustes mac-captura mac-captura-area mac-forzar-salida mac-overview; do
         gsettings reset-recursively "$CUSTOM/$id/" 2>/dev/null || true
     done
-    gsettings set "$TERM_KEYS" new-tab '<Control><Shift>t'
+    # GNOME Terminal: volver a los valores por defecto de los atajos tocados.
+    for k in new-tab new-window close-tab close-window next-tab prev-tab \
+             find find-next find-previous reset-and-clear preferences \
+             select-all print export full-screen switch-to-tab-last; do
+        gsettings reset "$TERM_KEYS" "$k" 2>/dev/null || true
+    done
+    for n in 1 2 3 4 5 6 7 8 9; do
+        gsettings reset "$TERM_KEYS" "switch-to-tab-$n" 2>/dev/null || true
+    done
     gsettings set "$WM" switch-group "['<Alt>Above_Tab']"
     gsettings set "$WM" switch-group-backward "['<Shift><Alt>Above_Tab']"
     gsettings set "$WM" switch-to-workspace-down "['<Super>Down', '<Control><Alt>Down']"
@@ -83,9 +91,36 @@ gsettings set "$WM" switch-to-workspace-down "['<Super>Down', '<Control><Alt>Dow
 gsettings set "$WM" switch-group "['<Alt>Above_Tab', '<Control>grave']"
 gsettings set "$WM" switch-group-backward "['<Shift><Alt>Above_Tab', '<Shift><Control>grave']"
 
-# ⌘T: nueva pestaña en GNOME Terminal.
-# La tecla física ⌘ emite Control_L, así que el atajo real es Ctrl+T.
-gsettings set "$TERM_KEYS" new-tab '<Control>t'
+# GNOME Terminal: atajos de Terminal.app adaptados a Linux.
+# La tecla física ⌘ emite Control_L, así que «⌘X» se configura como Ctrl+X.
+# Se mantienen en ⌘ las acciones de ventana/pestaña y búsqueda; las que
+# chocarían con atajos esenciales del shell/TUI (⌘C, ⌘V, ⌘A, ⌘K, ⌘P, ⌘S)
+# se mueven a ⌘⇧… o se dejan como están.
+term() { gsettings set "$TERM_KEYS" "$1" "$2"; }
+
+# Ventanas y pestañas
+term new-window       '<Control>n'           # ⌘N
+term new-tab          '<Control>t'           # ⌘T
+term close-tab        '<Control>w'           # ⌘W
+term close-window     '<Shift><Control>w'    # ⌘⇧W
+term next-tab         '<Control>Page_Down'   # ⌘PageDown (⌘⇧] usa AltGr)
+term prev-tab         '<Control>Page_Up'     # ⌘PageUp
+for n in 1 2 3 4 5 6 7 8; do term "switch-to-tab-$n" "<Control>$n"; done  # ⌘1–8
+term switch-to-tab-9    disabled             # ⌘9 = última pestaña
+term switch-to-tab-last '<Control>9'
+
+# Búsqueda en el scrollback
+term find          '<Control>f'              # ⌘F
+term find-next     '<Control>g'              # ⌘G
+term find-previous '<Shift><Control>g'       # ⌘⇧G
+
+# Otras acciones (con ⇧ para no pisar readline/TUI)
+term reset-and-clear '<Shift><Control>k'     # ⌘⇧K limpiar scrollback
+term preferences     '<Shift><Control>comma' # ⌘⇧, preferencias
+term select-all      '<Shift><Control>a'     # ⌘⇧A seleccionar todo
+term print           '<Shift><Control>p'     # ⌘⇧P imprimir
+term export          '<Shift><Control>s'     # ⌘⇧S exportar texto
+term full-screen     '<Control><Super>f'     # ⌃⌘F pantalla completa
 
 echo "Atajos Mac extra aplicados:"
 echo "  ⌘,        Ajustes de Cinnamon"
@@ -93,4 +128,8 @@ echo "  ⌘Espacio  Vista de aplicaciones (nativa)"
 echo '  ⌘`        Ventanas de la misma app'
 echo "  ⌘⇧3/4     Captura completa / de área"
 echo "  ⌘⌥Esc     Monitor del sistema (forzar salida)"
-echo "  ⌘T        Nueva pestaña de terminal"
+echo "  ⌘N / ⌘T   Ventana / pestaña nueva"
+echo "  ⌘W / ⌘⇧W  Cerrar pestaña / ventana"
+echo "  ⌘1–8 / ⌘9 Ir a pestaña / última pestaña"
+echo "  ⌘F / ⌘G   Buscar / buscar siguiente"
+echo "  ⌘⇧K       Limpiar el scrollback"

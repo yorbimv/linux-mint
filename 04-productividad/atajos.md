@@ -69,7 +69,7 @@ Al hacer que **Option** funcione como **AltGr** (para escribir `@`, `#`, `€`�
 
 > En macOS `⌘Q` cierra la **aplicación**; en Cinnamon cierra la **ventana**. Si tienes varias ventanas abiertas, se cierran una por una.
 
-Los atajos de edición funcionan porque ⌘ emite `Control_L`: se probaron `⌘A` + `⌘C` en un campo de texto y el portapapeles devolvió el contenido seleccionado. No hace falta mapping adicional para `⌘C`, `⌘V`, `⌘Z`, `⌘⇧Z`, `⌘A`, `⌘S`, `⌘F`, `⌘P`, `⌘N` ni `⌘W`.
+Los atajos de edición funcionan porque ⌘ emite `Control_L`: se probaron `⌘A` + `⌘C` en un campo de texto y el portapapeles devolvió el contenido seleccionado. En aplicaciones de escritorio no hace falta mapping adicional para `⌘C`, `⌘V`, `⌘Z`, `⌘⇧Z`, `⌘A`, `⌘S`, `⌘F`, `⌘P`, `⌘N` ni `⌘W`. La terminal tiene su propio mapeo (ver [Terminal](#terminal)).
 
 ## Archivos (Nemo)
 
@@ -118,18 +118,54 @@ Se aplican con:
 
 ## Terminal
 
-| Atajo             | Acción                          |
-| ----------------- | ------------------------------- |
-| `⌘T`              | Nueva pestaña de terminal       |
-| `⌘C`              | Interrumpir el comando          |
-| `⌘D`              | Cerrar la terminal              |
-| `⌘L`              | Limpiar la pantalla             |
-| `⌘K`              | Limpiar el historial visible    |
-| `⌘+` / `⌘-`       | Aumentar / reducir fuente       |
-| `⌘⇧C` / `⌘⇧V`     | Copiar / pegar en la terminal   |
-| `Ctrl+R`          | Buscar en el historial          |
+La tecla física `⌘` emite `Control_L`, así que los atajos de Terminal.app se configuran como `Ctrl+…` en GNOME Terminal. Se aplican con `./dotfiles/cinnamon/atajos-mac-extra.sh`.
 
-> `⌘T` se configura en GNOME Terminal como `new-tab = Ctrl+T`. La tecla física `⌘` emite `Control_L`, así que el atajo real es `Ctrl+T` y solo actúa con la terminal enfocada.
+### Ventanas y pestañas
+
+| Atajo                    | Acción                          |
+| ------------------------ | ------------------------------- |
+| `⌘N`                     | Nueva ventana                   |
+| `⌘T`                     | Nueva pestaña                   |
+| `⌘W`                     | Cerrar pestaña                  |
+| `⌘⇧W`                    | Cerrar ventana                  |
+| `⌘1`–`⌘8`                | Ir a la pestaña 1–8             |
+| `⌘9`                     | Ir a la última pestaña          |
+| `⌘Pag↑` / `⌘Pag↓`        | Pestaña anterior / siguiente    |
+
+### Búsqueda y scrollback
+
+| Atajo                    | Acción                          |
+| ------------------------ | ------------------------------- |
+| `⌘F`                     | Buscar en el scrollback         |
+| `⌘G`                     | Buscar siguiente                |
+| `⌘⇧G`                    | Buscar anterior                 |
+| `⌘⇧K`                    | Limpiar el scrollback           |
+
+### Otras acciones
+
+| Atajo                    | Acción                          |
+| ------------------------ | ------------------------------- |
+| `⌘⇧,`                    | Preferencias de la terminal     |
+| `⌘⇧A`                    | Seleccionar todo                |
+| `⌘⇧P`                    | Imprimir                        |
+| `⌘⇧S`                    | Exportar el texto               |
+| `⌃⌘F`                    | Pantalla completa               |
+| `⌘+` / `⌘-` / `⌘0`       | Fuente: aumentar / reducir / normal |
+
+### Shell (readline)
+
+| Atajo                    | Acción                          |
+| ------------------------ | ------------------------------- |
+| `⌘C`                     | Interrumpir el comando          |
+| `⌘D`                     | Cerrar la terminal (EOF)        |
+| `⌘L`                     | Limpiar la pantalla             |
+| `⌘K`                     | Borrar del cursor al final      |
+| `⌘U`                     | Borrar del cursor al inicio     |
+| `⌘A` / `⌘E`              | Inicio / final de la línea      |
+| `⌘R`                     | Buscar en el historial          |
+| `Ctrl+C` / `Ctrl+V`      | Copiar / pegar en la terminal   |
+
+> `⌘` y `Ctrl` comparten modificador físico (`Control_L`), así que los atajos de Terminal.app tienen prioridad sobre readline cuando coinciden. Por eso las acciones que chocaban se movieron a `⌘⇧…`: limpiar scrollback (`⌘⇧K`), preferencias (`⌘⇧,`), seleccionar todo (`⌘⇧A`), imprimir (`⌘⇧P`) y exportar (`⌘⇧S`). Copiar y pegar quedan en `Ctrl+C` / `Ctrl+V` físicos porque `⌘C` debe seguir interrumpiendo comandos. Se usa `⌘Pag↑` / `⌘Pag↓` para cambiar de pestaña porque en teclado español `[` y `]` requieren AltGr. GNOME Terminal no tiene paneles divididos, así que `⌘D` no se puede adaptar; la pantalla completa pasa de `F11` a `⌃⌘F`.
 
 ## Escritorio y sistema
 

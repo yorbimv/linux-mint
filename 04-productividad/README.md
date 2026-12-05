@@ -22,7 +22,7 @@ Las aplicaciones y ajustes que se usan a diario: navegadores, correo, ofimática
 ## Contenido
 
 - [Navegadores](navegadores.md) — Brave, Firefox y aplicación predeterminada.
-- [Atajos de teclado](atajos.md) — `⌘Q`, `⌘M`, `⌘Tab`, media pantalla y edición de texto.
+- [Atajos de teclado](atajos.md) — `⌘Q`, `⌘M`, `⌘Tab`, media pantalla, edición de texto y terminal (`⌘T`, `⌘W`, `⌘F`).
 
 ## Correo
 
