@@ -12,6 +12,10 @@ echo "• Visual Studio Code estable (repositorio oficial de Microsoft)"
 ask "  ¿Instalar VS Code?" && sudo bash "$REPO/scripts/apps/vscode.sh"
 
 echo
+echo "• Claude Code (CLI de IA, instalador oficial sin sudo)"
+ask "  ¿Instalar Claude Code?" && bash "$REPO/scripts/apps/claude-code.sh"
+
+echo
 echo "• Google Chrome oficial (deb de Google en ~/.local, sin sudo)"
 echo "  Descarga previa: https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb"
 ask "  ¿Instalar/actualizar Google Chrome?" && bash "$REPO/scripts/apps/chrome.sh"

@@ -207,7 +207,7 @@ cd ~/Documentos/GitHub/linux-mint
 | 02  | [📦 Aplicaciones](02-aplicaciones/)                | Brave, Firefox, VS Code, RustDesk, utilidades y paquetes   |
 | 02b | [☁️ Nube](02-aplicaciones/nube.md)                 | Google Drive y OneDrive en carpetas locales dentro de Nemo |
 | 02c | [📷 Cámara](02-aplicaciones/README.md#cámara-facetime-hd-guvcview) | Visor guvcview y `v4l2-ctl` instalados sin sudo  |
-| 03  | [💻 Dev Environment](03-dev-environment/)          | Bash, Git, GitHub CLI, OpenCode, VS Code                   |
+| 03  | [💻 Dev Environment](03-dev-environment/)          | Bash, Git, GitHub CLI, OpenCode, Claude Code, VS Code      |
 | 04  | [⚡ Productividad](04-productividad/)               | Navegadores, correo, ofimática y atajos de teclado         |
 | 05  | [🤖 IA Local](05-ia-local/)                        | OpenCode, MCP y modelos locales (opcional)                 |
 | 06  | [🔧 Hardware MacBook](06-hardware-macbook/)        | WiFi BCM4331, teclado `es(mac)`, trackpad y batería        |
@@ -223,7 +223,7 @@ cd ~/Documentos/GitHub/linux-mint
 | Atajos    | Toque de `⌘` abre el menú, `⌘Q` cerrar, `⌘M`/`⌘H` minimizar, `⌘⇧M` maximizar, `⌘Tab`, `⌘←/→` media pantalla; `Ctrl+←/→` cambia de escritorio y `Ctrl+Shift+←/→` pasa la ventana a otro escritorio |
 | Apps      | Brave (repo apt oficial), Firefox, Thunderbird, RustDesk 1.5.x, VS Code, LibreOffice, Celluloid, guvcview (cámara) |
 | Nube      | Google Drive (3 cuentas, cada carpeta con su correo) y OneDrive en `~/OneDrive`, con rclone y autostart |
-| Dev       | git, GitHub CLI, build-essential, Python, OpenCode y VS Code                  |
+| Dev       | git, GitHub CLI, build-essential, Python, OpenCode, Claude Code y VS Code     |
 | Remoto    | RustDesk como servicio, acceso no supervisado, ajustes de vídeo para GPU Intel |
 
 ## Verifica que quedó bien

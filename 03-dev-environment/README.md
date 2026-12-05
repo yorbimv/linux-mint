@@ -1,6 +1,6 @@
 # 03 · Dev Environment
 
-Este equipo es **ligero a propósito**: Intel i5 de 2012 con 15 GB de RAM. El entorno de desarrollo es mínimo y funciona bien: Bash, Git, GitHub CLI, Python, OpenCode y VS Code. No hay Node, Docker, zsh ni neovim instalados.
+Este equipo es **ligero a propósito**: Intel i5 de 2012 con 15 GB de RAM. El entorno de desarrollo es mínimo y funciona bien: Bash, Git, GitHub CLI, Python, OpenCode, Claude Code y VS Code. No hay Node, Docker, zsh ni neovim instalados.
 
 ## Herramientas instaladas
 
@@ -12,6 +12,7 @@ Este equipo es **ligero a propósito**: Intel i5 de 2012 con 15 GB de RAM. El en
 | Python            | 3.12.3         | Scripts y utilidades                       |
 | build-essential   | —              | `gcc`, `make`, headers (DKMS del WiFi)     |
 | OpenCode Desktop  | 2.2.7          | Agente de IA con MCP                       |
+| Claude Code       | 2.1.337        | CLI de IA para la terminal                 |
 | VS Code           | 1.146.0        | Editor principal (repo oficial de Microsoft)|
 | Xed               | —              | Editor de texto gráfico                    |
 
@@ -26,6 +27,7 @@ sudo apt-get install -y git gh curl wget build-essential dkms dconf-cli python3
 - [Bash](bash.md) — `.bashrc`, alias y `PATH`.
 - [Git y GitHub](git.md) — identidad, `gh auth login`, claves SSH y flujo de trabajo.
 - [OpenCode](opencode.md) — instalación, configuración y MCP.
+- [Claude Code](claude-code.md) — instalación nativa, primer uso y actualización.
 
 ## Lo que no está instalado (y por qué)
 
